@@ -1,25 +1,31 @@
 public class oopsbannerapp {
     public static void main(String[] args) {
 
-        System.out.println(String.join(" ",
-                " ***** ", " ***** ", " ****** ", " ******"));
+        String[] banner = new String[7];
 
-        System.out.println(String.join(" ",
-                "*     *", "*     *", "*     *", "*     *"));
+        banner[0] = String.join(" ",
+                " ***** ", " ***** ", " ****** ", " ******");
 
-        System.out.println(String.join(" ",
-                "*     *", "*     *", "*     *", "*     *"));
+        banner[1] = String.join(" ",
+                "*     *", "*     *", "*     *", "*      ");
 
-        System.out.println(String.join(" ",
-                "*     *", "*     *", "****** ", " ******"));
+        banner[2] = String.join(" ",
+                "*     *", "*     *", "*     *", "*      ");
 
-        System.out.println(String.join(" ",
-                "*     *", "*     *", "*      ", "*      "));
+        banner[3] = String.join(" ",
+                "*     *", "*     *", "****** ", " ******");
 
-        System.out.println(String.join(" ",
-                "*     *", "*     *", "*      ", "*      "));
+        banner[4] = String.join(" ",
+                "*     *", "*     *", "*      ", "      *");
 
-        System.out.println(String.join(" ",
-                " ***** ", " ***** ", "*      ", " ******"));
+        banner[5] = String.join(" ",
+                "*     *", "*     *", "*      ", "      *");
+
+        banner[6] = String.join(" ",
+                " ***** ", " ***** ", "*      ", " ******");
+
+        for (String line : banner) {
+            System.out.println(line);
+        }
     }
 }
