@@ -1,26 +1,13 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class oopsbannerapp {
 
-    static class CharacterPatternMap {
-        private char character;
-        private String[] pattern;
+    public static Map<Character, String[]> getPatterns() {
 
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
+        Map<Character, String[]> map = new HashMap<>();
 
-        public char getCharacter() {
-            return character;
-        }
-
-        public String[] getPattern() {
-            return pattern;
-        }
-    }
-
-    public static void main(String[] args) {
-
-        CharacterPatternMap O = new CharacterPatternMap('O', new String[]{
+        map.put('O', new String[]{
                 " ***** ",
                 "*     *",
                 "*     *",
@@ -30,7 +17,7 @@ public class oopsbannerapp {
                 " ***** "
         });
 
-        CharacterPatternMap P = new CharacterPatternMap('P', new String[]{
+        map.put('P', new String[]{
                 "****** ",
                 "*     *",
                 "*     *",
@@ -40,7 +27,7 @@ public class oopsbannerapp {
                 "*      "
         });
 
-        CharacterPatternMap S = new CharacterPatternMap('S', new String[]{
+        map.put('S', new String[]{
                 " ******",
                 "*      ",
                 "*      ",
@@ -50,16 +37,29 @@ public class oopsbannerapp {
                 " ******"
         });
 
-        CharacterPatternMap[] word = {O, O, P, S};
+        return map;
+    }
+
+    public static void printBanner(String text, Map<Character, String[]> map) {
 
         for (int i = 0; i < 7; i++) {
             StringBuilder line = new StringBuilder();
 
-            for (CharacterPatternMap cp : word) {
-                line.append(cp.getPattern()[i]).append(" ");
+            for (char ch : text.toCharArray()) {
+                String[] pattern = map.get(ch);
+                if (pattern != null) {
+                    line.append(pattern[i]).append(" ");
+                }
             }
 
             System.out.println(line.toString());
         }
+    }
+
+    public static void main(String[] args) {
+
+        Map<Character, String[]> patterns = getPatterns();
+
+        printBanner("OOPS", patterns);
     }
 }
